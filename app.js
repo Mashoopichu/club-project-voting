@@ -8,10 +8,39 @@ const formMessage = document.querySelector('#form-message');
 const ideasList = document.querySelector('#ideas-list');
 const ideaCount = document.querySelector('#idea-count');
 const sortSelect = document.querySelector('#sort-select');
+const clearDemoButton = document.querySelector('#clear-demo');
+const demoNote = document.querySelector('#demo-note');
+
+const STARTER_IDEAS = [
+  {
+    id: 'demo-club-website',
+    title: 'Build a club website',
+    description: 'A simple home for meeting dates, project photos, and ways to join.',
+    votes: 0,
+    createdAt: Date.now() - 3000,
+    isExample: true
+  },
+  {
+    id: 'demo-build-night',
+    title: 'Host a mini build night',
+    description: 'Pick a small project, team up, and make something together in one meeting.',
+    votes: 0,
+    createdAt: Date.now() - 2000,
+    isExample: true
+  },
+  {
+    id: 'demo-club-sticker',
+    title: 'Design a club sticker',
+    description: 'Come up with a design as a group and make stickers to share at school.',
+    votes: 0,
+    createdAt: Date.now() - 1000,
+    isExample: true
+  }
+];
 
 function loadIdeas() {
   const saved = localStorage.getItem(STORAGE_KEY);
-  if (!saved) return [];
+  if (!saved) return STARTER_IDEAS.map((idea) => ({ ...idea }));
 
   const ideas = JSON.parse(saved);
   if (!Array.isArray(ideas) || !ideas.every((idea) =>
@@ -19,7 +48,8 @@ function loadIdeas() {
     typeof idea.title === 'string' &&
     typeof idea.description === 'string' &&
     Number.isInteger(idea.votes) && idea.votes >= 0 &&
-    Number.isFinite(idea.createdAt)
+    Number.isFinite(idea.createdAt) &&
+    (idea.isExample === undefined || typeof idea.isExample === 'boolean')
   )) {
     throw new Error('The saved idea board has an unexpected format.');
   }
@@ -41,6 +71,9 @@ function renderIdeas() {
   });
 
   ideaCount.textContent = `${ideas.length} ${ideas.length === 1 ? 'IDEA' : 'IDEAS'}`;
+  const hasDemoIdeas = ideas.some((idea) => idea.isExample);
+  clearDemoButton.hidden = !hasDemoIdeas;
+  demoNote.hidden = !hasDemoIdeas;
   ideasList.replaceChildren();
 
   if (sortedIdeas.length === 0) {
@@ -62,6 +95,12 @@ function renderIdeas() {
     const card = document.createElement('article');
     card.className = 'idea-card';
     const copy = document.createElement('div');
+    if (idea.isExample) {
+      const badge = document.createElement('span');
+      badge.className = 'demo-badge';
+      badge.textContent = 'DEMO EXAMPLE';
+      copy.append(badge);
+    }
     const title = document.createElement('h3');
     title.textContent = idea.title;
     const description = document.createElement('p');
@@ -150,3 +189,20 @@ ideasList.addEventListener('click', (event) => {
 });
 
 sortSelect.addEventListener('change', renderIdeas);
+
+clearDemoButton.addEventListener('click', () => {
+  const previousIdeas = ideas;
+  ideas = ideas.filter((idea) => !idea.isExample);
+
+  try {
+    saveIdeas();
+  } catch (error) {
+    ideas = previousIdeas;
+    showStorageError();
+    console.error(error);
+    return;
+  }
+
+  formMessage.textContent = 'Demo examples removed. Add your club’s real ideas to the board.';
+  renderIdeas();
+});

@@ -52,6 +52,9 @@ h1 span { color: #78866a; }
 .ideas-summary { height: 43px; display: flex; align-items: flex-start; gap: 10px; color: var(--muted); font-size: 9px; }
 .ideas-summary span:first-child { color: var(--ink); }
 .summary-divider { color: #b9b9b0; }
+.clear-demo-button { margin-left: auto; padding: 0; border: 0; background: transparent; color: var(--deep-green); text-decoration: underline; cursor: pointer; font-family: monospace; font-size: 9px; }
+.demo-note { margin: -5px 0 12px; color: var(--muted); font-size: 11px; }
+.demo-badge { display: inline-block; margin-bottom: 6px; padding: 4px 6px; border-radius: 4px; background: #edf4e5; color: var(--deep-green); font-family: monospace; font-size: 8px; letter-spacing: .5px; }
 .ideas-list { display: grid; gap: 10px; }
 .idea-card { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 17px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 2px 8px #292d2008; }
 .idea-card h3 { font-family: Arial, sans-serif; font-size: 15px; letter-spacing: -.3px; margin: 0 0 6px; overflow-wrap: anywhere; }
