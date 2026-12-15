@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ee">
+    <title>Club Idea Board</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#top" aria-label="Club Idea Board home"><span class="brand-mark" aria-hidden="true">+</span> club<span class="wordmark-light">/ideas</span></a>
+        <span class="topbar-note">MADE FOR THE NEXT MEETING</span>
+      </header>
+
+      <section class="intro" id="top" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> YOUR CLUB, YOUR NEXT BIG THING</p>
+        <h1 id="page-title">Good ideas start<br>with <span>everyone.</span></h1>
+        <p class="intro-copy">Put your club's project ideas in one place. Add a vote together and find out what the room wants to make next.</p>
+      </section>
+
+      <section class="board" aria-label="Club project ideas">
+        <div class="board-heading">
+          <div>
+            <p class="section-kicker">THE IDEA BOARD</p>
+            <h2>What should we make?</h2>
+          </div>
+          <label class="sort-control" for="sort-select">
+            <span>Sort by</span>
+            <select id="sort-select">
+              <option value="votes">Most votes</option>
+              <option value="newest">Newest</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="board-layout">
+          <form id="idea-form" class="idea-form">
+            <div class="form-heading">
+              <span class="form-icon" aria-hidden="true">✳</span>
+              <div><h3>Bring an idea</h3><p>Big, small, weird—put it out there.</p></div>
+            </div>
+            <label for="idea-title">Idea name</label>
+            <input id="idea-title" name="title" type="text" maxlength="70" placeholder="e.g. Build a club website" required>
+            <label for="idea-description">What's the idea?</label>
+            <textarea id="idea-description" name="description" rows="4" maxlength="240" placeholder="A sentence or two is plenty..." required></textarea>
+            <button class="submit-button" type="submit">Add to the board <span aria-hidden="true">↗</span></button>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="ideas-column">
+            <div class="ideas-summary"><span id="idea-count">0 IDEAS</span><span class="summary-divider" aria-hidden="true">/</span><span>VOTE AS A TEAM</span></div>
+            <div id="ideas-list" class="ideas-list" aria-live="polite"></div>
+            <p class="storage-note"><span aria-hidden="true">↳</span> This board saves on this device. Gather around one screen and tally votes together.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>MAKE SOMETHING TOGETHER.</span><span>CLUB IDEA BOARD <span aria-hidden="true">·</span> 2026</span></footer>
+    </main>
+  </body>
+</html>
